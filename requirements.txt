@@ -1,0 +1,15 @@
+# Obrigatórias
+numpy>=1.24
+opencv-python>=4.8
+PyYAML>=6.0
+Pillow>=10.0
+
+# Recomendadas (o programa funciona sem elas, com fallback)
+mss>=9.0            # captura de tela mais rápida (fallback: Pillow ImageGrab)
+pytesseract>=0.3.10 # OCR; requer o binário Tesseract instalado (UB Mannheim build no Windows)
+
+# Testes
+pytest>=7.0
+
+# Opcional: gamepad virtual (requer driver ViGEmBus). Descomente se usar controller.backend: vgamepad
+# vgamepad>=0.1.0

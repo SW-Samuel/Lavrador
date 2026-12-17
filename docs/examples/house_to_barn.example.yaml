@@ -1,0 +1,18 @@
+# EXEMPLO de formato (não é carregado: fica fora de data/routines/).
+# Rotinas reais devem ser GRAVADAS no seu jogo com tools/record_routine.py; os tempos abaixo são ilustrativos.
+name: house_to_barn
+kind: route
+start_scene: house
+end_scene: barn
+saves_game: false
+source: authored
+description: "Sair de casa e entrar no estábulo"
+segments:
+  - inputs:
+      - {t: 0.0, button: ldown, dur: 1.5}     # andar até a porta
+    checkpoint: {scene: farm, min_conf: 0.75, timeout: 4.0}
+  - inputs:
+      - {t: 0.0, button: lright, dur: 2.0}
+      - {t: 1.2, button: lup, dur: 1.0}       # diagonal (sobreposição)
+      - {t: 2.3, button: cross, dur: 0.08}    # abrir a porta
+    checkpoint: {scene: barn, min_conf: 0.75, timeout: 4.0}

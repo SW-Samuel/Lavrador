@@ -1,0 +1,41 @@
+# Mapa de conhecimento do Forget-Me-Not Valley (A Wonderful Life).
+# Serve de REFERÊNCIA: o agente constrói o próprio mapa explorando (tabelas places/place_edges na memória)
+# e pode associar lugares descobertos a estes nomes (ex.: com um modelo de visão local, opcional).
+# status: community = página de fãs dedicada ao AWL; as fontes não distinguem GameCube x PS2 SE.
+sources:
+  valley: https://www.fogu.com/hm/hmawl/worldmap.php
+  farm: https://ranchstory.miraheze.org/wiki/Your_Farm_(Harvest_Moon:_A_Wonderful_Life)
+
+locations:
+  - {id: your_farm, name: "Sua fazenda", status: community,
+     text: "Casa, celeiro, 3 campos pequenos e galinheiro. 'It's a big place compared with most other areas in the valley.'"}
+  - {id: plantation, name: "Plantação (Vesta)", status: community, residents: [vesta, marlin, celia],
+     text: "Compra de sementes e conselhos.", adjacent_to: [your_farm], adjacency_quote: "A farm right next to yours."}
+  - {id: mansion, name: "Mansão", status: community, residents: [romana, sebastian, lumina],
+     text: "'apparently built in a crevice in the valley'"}
+  - {id: inn, name: "Pousada (Mitemi Inn)", status: community, residents: [tum, ruby, rock, nami],
+     text: "Nami tem um quarto no 2º andar, com horários aleatórios."}
+  - {id: blue_bar, name: "Blue Bar", status: community, residents: [griffin, muffy],
+     text: "'Lots of people gather here all day long.'"}
+  - {id: scientist_house, name: "Casa do cientista", status: community, residents: [daryl]}
+  - {id: firework_house, name: "Casa dos fogos", status: community, residents: [kassey, patrick]}
+  - {id: artist_house, name: "Casa do artista", status: community, residents: [cody]}
+  - {id: minstrel_house, name: "Cabana do menestrel", status: community, residents: [gustafa]}
+  - {id: private_homes, name: "Casas particulares", status: community,
+     text: "Galen e Nina; a partir do capítulo 2, clínica do Dr. Hardy e a casa de Grant, Samantha e Kate; Wally, Chris e Hugh."}
+  - {id: turtle_swamp, name: "Pântano da tartaruga", status: community, text: "'You can also do some really good fishing here!'"}
+  - {id: beach, name: "Praia", status: community}
+  - {id: fountain, name: "Fonte", status: community, text: "Lago pequeno e sagrado; duendes da colheita e Mukumuku."}
+  - {id: ruins, name: "Ruínas (escavação)", status: community, residents: [carter, flora], text: "'Near the waterfall lives Carter.'"}
+
+# Partes da fazenda (mesma fonte; posições relativas NÃO informadas no texto)
+farm_areas:
+  - {id: your_house, name: "Sua casa", text: "TV, notas do Takakura, dormir."}
+  - {id: takakura_house, name: "Casa do Takakura", text: "Após o capítulo 2, Tartan faz sementes híbridas."}
+  - {id: barn, name: "Celeiro", text: "Vacas, ovelhas, cabras e cavalo."}
+  - {id: chicken_coop, name: "Galinheiro", text: "Galinhas e patos; chocar ovos."}
+  - {id: food_storage, name: "Depósito de alimentos", text: "Laticínios e cultivos de 3ª geração vão nas cestas para venda."}
+  - {id: tool_shed, name: "Galpão de ferramentas"}
+  - {id: water_spout, name: "Bica d'água", text: "Encher o regador."}
+  - {id: pasture, name: "Pasto", text: "Soltar animais; cortar forragem."}
+  - {id: fields, name: "Campos", text: "Três campos: infértil (perto da casa), fértil e muito fértil."}

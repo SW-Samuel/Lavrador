@@ -1,0 +1,66 @@
+# Configuração do HMAI. Valores omitidos usam os padrões de src/hmai/config.py.
+# tools/calibrate.py grava regiões do HUD em data/calibration.yaml (sobrescreve este arquivo).
+
+agent:
+  start_paused: true            # sempre inicia pausado; F6 inicia
+  vision_fps: 20                # visão contínua em segundo plano (jogo fluido, sem "parar para olhar")
+  loop_interval_s: 0.0
+  unknown_scene_pause_after: 100 # quadros sem reconhecer a cena antes de pausar (~5 s)
+  max_consecutive_failures_before_pause: 5
+
+discovery:
+  enabled: true                 # aprende sozinho: lugares, botões, movimento, mapa e rotas
+  backup_memcards_on_start: true # copia os memory cards para backups/ a cada início
+
+window:
+  title_patterns: ["Harvest Moon", "PCSX2"]   # ordem de preferência
+  exclude_patterns: ["Visual Studio Code", "HMAI Painel"]
+  process_name_contains: "pcsx2"
+
+capture:
+  backend: auto                 # auto | mss | pil
+  perception_width: 640         # quadros são reduzidos para economizar CPU
+  crop_black_borders: true
+
+controller:
+  backend: keyboard             # keyboard (perfil de teclado no PCSX2) | vgamepad | null
+  default_press_s: 0.08
+  inter_press_s: 0.08
+  focus_window: true            # traz o PCSX2 para frente antes de agir
+  movement: lstick              # lstick | dpad
+  # keymap: mapeamento botão PS2 -> tecla. Padrão = perfil do PCSX2 (K=X, L=O, J=□, I=△, WASD=analógico)
+
+game_buttons:                   # HIPÓTESES: confirme com tools/diagnose.py --test-input
+  confirm: cross
+  cancel: triangle
+  menu: start
+  advance_dialog: cross
+
+perception:
+  scene_threshold: 0.80         # similaridade mínima para aceitar uma cena
+  dialog:
+    roi: [0.03, 0.62, 0.97, 0.98]
+  ocr:
+    enabled: true
+    tesseract_cmd: null         # ex.: "C:/Program Files/Tesseract-OCR/tesseract.exe"
+
+safety:
+  allow_save: false             # o agente NUNCA salva sem você mudar isto
+  pause_on_choice_dialog: false # false = o agente decide as perguntas sozinho
+
+ollama:
+  enabled: false                # true (ou --ollama) para usar o conselheiro LLM local
+  model: "llama3.2:3b"
+  # Modelo de VISÃO local que lê a tela nas decisões (perguntas, nomes dos animais, menus).
+  # Instale uma vez:  ollama pull qwen2.5vl:3b   (se não estiver instalado, o agente segue sem ele)
+  vision_enabled: true
+  vision_model: "qwen2.5vl:3b"
+
+dashboard:
+  enabled: true
+  host: 127.0.0.1
+  port: 8765
+  open_browser: true
+
+logging:
+  level: INFO

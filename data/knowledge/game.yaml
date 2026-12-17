@@ -1,0 +1,120 @@
+# Conhecimento sobre Harvest Moon: A Wonderful Life — Special Edition (PS2).
+# status:
+#   sourced    = confirmado por fonte publicada (ver sources)
+#   community  = relatado por guias/fãs, frequentemente sobre GameCube ou o remake; confirmar na SE
+#   hypothesis = suposição operacional do agente; DEVE ser testada in-game
+# O agente usa hipóteses apenas como padrão inicial e as substitui pelo que observar.
+
+version:
+  title: "Harvest Moon: A Wonderful Life Special Edition"
+  platform: "PlayStation 2"
+  target_build: "USA (arquivo local: 'Harvest Moon - A Wonderful Life - Special Edition (USA).chd')"
+  original: "GameCube (2003 JP / 2004 NA). Versão PS2: 2004 JP / 2005 NA."
+
+facts:
+  - id: se_lumina
+    text: "A Special Edition adiciona Lumina como pretendente, além de Celia, Muffy e Nami (originais do GameCube)."
+    status: sourced
+    differs_from_gamecube: true
+    sources:
+      - https://en.wikipedia.org/wiki/Harvest_Moon:_A_Wonderful_Life
+      - https://mobygames.com/game/harvest-moon-a-wonderful-life-special-edition
+  - id: se_child_gender
+    text: "Na Special Edition é possível ter filha (opção ligada à adição de Lumina / escolha do gênero do filho)."
+    status: sourced
+    differs_from_gamecube: true
+    sources:
+      - https://en.wikipedia.org/wiki/Harvest_Moon:_A_Wonderful_Life
+  - id: se_core_same
+    text: "Plantações, animais e festivais são essencialmente os mesmos da versão GameCube; a SE traz poucas adições."
+    status: sourced
+    sources:
+      - https://primagames.com/eguides/harvest-moon-light-of-hope-a-20th-anniversary-celebration-eguide/twenty-years-of-harvest-moon/harvest-moon-a-wonderful-life-special-edition
+  - id: seeds_vesta
+    text: "Sementes básicas são compradas na fazenda de Vesta; Vesta não vende sementes híbridas."
+    status: community
+    note: "Fontes encontradas tratam principalmente do remake 'Story of Seasons: A Wonderful Life'. Confirmar na SE."
+    sources:
+      - https://www.gameskinny.com/tips/story-of-seasons-a-wonderful-life-farming-guide/
+  - id: wrong_season_dies
+    text: "Plantas cultivadas fora da estação correta morrem após alguns dias."
+    status: community
+  - id: soil_color_water
+    text: "A cor do solo indica se a planta precisa de água."
+    status: community
+  - id: ship_early_eggs_milk
+    text: "No início do jogo apenas ovos e leite podem ser enviados; mais tarde, cultivos híbridos."
+    status: community
+    note: "Citado por um FAQ da era PS2; precisa de verificação — pode estar incompleto."
+
+  - id: no_shipping_bin
+    text: "Não há caixa de envio: laticínios vão para cestas no depósito de alimentos e o Takakura leva ao mercado de manhã; cultivos são vendidos ao Van."
+    status: community
+    note: "FAQ da versão GameCube; a SE segue o GameCube (se_core_same), mas confirmar."
+    sources:
+      - https://gopherproxy.meulie.net/tilde.pink/0/~bencollver/gamefaqs/text/gamecube/harvest-moon-a-wonderful-life/FAQ_Walkthrough-by--TheDave99.txt
+      - https://ranchstory.miraheze.org/wiki/Your_Farm_(Harvest_Moon:_A_Wonderful_Life)
+  - id: ledger_orders
+    text: "O livro-caixa ao lado das cestas serve para encomendar animais, forragem, ração, ferramentas e construções (chegam em 1 a 3 dias)."
+    status: community
+    sources:
+      - https://gopherproxy.meulie.net/tilde.pink/0/~bencollver/gamefaqs/text/gamecube/harvest-moon-a-wonderful-life/FAQ_Walkthrough-by--TheDave99.txt
+  - id: feeding
+    text: "Vacas comem duas vezes por dia; os outros animais do celeiro, uma vez. O comedouro do galinheiro não precisa ser reabastecido todo dia."
+    status: community
+    sources:
+      - https://gopherproxy.meulie.net/tilde.pink/0/~bencollver/gamefaqs/text/gamecube/harvest-moon-a-wonderful-life/FAQ_Walkthrough-by--TheDave99.txt
+  - id: controls_stick
+    text: "Analógico anda e corre; o direcional navega pelos menus."
+    status: community
+    note: "Controles do GameCube; no PS2 o agente descobre o mapeamento sozinho (aprendizado motor)."
+
+hypotheses:
+  - id: season_length
+    text: "Cada estação dura 10 dias."
+    status: hypothesis
+    test: "Anotar a data exibida no jogo ao dormir por vários dias seguidos (OCR da data ou observação humana)."
+  - id: chapters
+    text: "A história avança em capítulos ao longo de vários anos."
+    status: hypothesis
+    test: "Observar telas de transição de capítulo."
+  - id: start_cow
+    text: "O jogador começa com uma vaca."
+    status: hypothesis
+    test: "Verificar o estábulo no primeiro dia de um save novo."
+  - id: save_via_diary
+    text: "O progresso é salvo por um diário dentro de casa; dormir não salva automaticamente."
+    status: hypothesis
+    test: "Crítico para segurança: verificar em um save de testes. Até lá o agente nunca aciona o diário."
+  - id: buttons
+    text: "Cross (X) confirma/avança diálogo; Triangle cancela; Start abre menu."
+    status: hypothesis
+    test: "Executar tools/diagnose.py --test-input com o jogo pausado em um menu."
+
+calendar:
+  seasons: [spring, summer, autumn, winter]
+  days_per_season: 10
+  days_per_season_status: hypothesis
+
+villagers:
+  - {id: takakura, name: Takakura, role: "ajudante da fazenda", status: community}
+  - {id: vesta, name: Vesta, role: "dona da fazenda vizinha; vende sementes", status: community}
+  - {id: celia, name: Celia, role: "pretendente", status: sourced}
+  - {id: muffy, name: Muffy, role: "pretendente", status: sourced}
+  - {id: nami, name: Nami, role: "pretendente", status: sourced}
+  - {id: lumina, name: Lumina, role: "pretendente (adição da Special Edition)", status: sourced}
+
+# Festivais: confirmados como existentes (se_core_same), mas datas NÃO verificadas para a SE.
+# Formato: {id, name, season, day, location_scene, status}
+events: []
+
+# Espécies, estações e tempos de crescimento NÃO verificados para a SE. Preencher após teste.
+# Formato: {id, name, seasons: [...], grow_days, status}
+crops: []
+
+# Objetivos de longo prazo (influenciam pesos do planejador). Genéricos, sem números inventados.
+goals:
+  - {id: stable_income, text: "Manter renda diária estável com produtos animais e colheitas", weights: {economy: 1.2, livestock: 1.1}}
+  - {id: grow_farm, text: "Expandir produção da fazenda (mais plantações e animais)", weights: {agriculture: 1.15, development: 1.2}}
+  - {id: build_relationships, text: "Conversar regularmente com moradores e pretendentes", weights: {relationships: 1.2}}
+  - {id: know_the_valley, text: "Conhecer todos os locais do vale", weights: {exploration: 1.2}}

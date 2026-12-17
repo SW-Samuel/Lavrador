@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/*
+!logs/.gitkeep
+data/database/*
+!data/database/.gitkeep
+backups/
+data/samples/*
+!data/samples/.gitkeep
+data/calibration.yaml
+# Aprendido jogando (lugares e rotas da SUA partida): fica só na sua máquina
+data/templates/scenes/*
+!data/templates/scenes/.gitkeep
+data/routines/discovered/
+.venv/
+*.log

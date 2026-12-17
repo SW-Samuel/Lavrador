@@ -1,0 +1,148 @@
+# Catálogo de atividades que o planejador pode escolher.
+# Uma atividade só é EXECUTÁVEL quando a rotina física correspondente existe em data/routines/
+# (gravada por demonstração com tools/record_routine.py) e o agente sabe chegar ao local (rotas).
+#
+# Campos:
+#   routine       rotina que executa a tarefa (deve começar na cena `location`)
+#   location      rótulo de cena onde a tarefa começa
+#   time_window   [min_inicio, min_fim] em minutos do dia (6:00 = 360). null = qualquer hora
+#   daily_flag    marca "feito hoje"; atividade não se repete no mesmo dia
+#   requires      items_min / items_max / any_items / crops_growing / detection / min_hour
+#   effects       flags / items (+/-) / consume_any / water_crops / add_crop / animal_care / talk / new_day
+#   saves_game    true = bloqueada a menos que safety.allow_save = true
+#   knowledge     ids de fatos/hipóteses em game.yaml que embasam a atividade
+
+activities:
+  - id: care_cow
+    name: "Cuidar da vaca (alimentar, escovar, ordenhar)"
+    category: livestock
+    routine: care_cow
+    location: barn
+    time_window: [360, 1020]
+    daily_flag: cow_cared
+    base_priority: 0.90
+    effects: {items: {milk: 1}, animal_care: cow}
+    knowledge: [start_cow, ship_early_eggs_milk]
+
+  - id: feed_chickens
+    name: "Alimentar galinhas e recolher ovos"
+    category: livestock
+    routine: feed_chickens
+    location: chicken_coop
+    time_window: [360, 1020]
+    daily_flag: chickens_fed
+    base_priority: 0.75
+    effects: {items: {egg: 1}, animal_care: chickens}
+    knowledge: [ship_early_eggs_milk]
+
+  - id: water_crops
+    name: "Regar plantações"
+    category: agriculture
+    routine: water_crops
+    location: farm
+    time_window: [360, 1080]
+    daily_flag: crops_watered
+    base_priority: 0.85
+    requires: {crops_growing: true}
+    effects: {water_crops: true}
+    knowledge: [soil_color_water]
+
+  - id: harvest_crops
+    name: "Colher plantações maduras"
+    category: agriculture
+    routine: harvest_crops
+    location: farm
+    time_window: [360, 1080]
+    daily_flag: crops_harvested
+    base_priority: 0.80
+    requires: {detection: crop_ready}
+    effects: {items: {crop: 1}}
+
+  - id: plant_seeds
+    name: "Plantar sementes"
+    category: agriculture
+    routine: plant_seeds
+    location: farm
+    time_window: [360, 1080]
+    base_priority: 0.75
+    requires: {items_min: {seeds: 1}}
+    effects: {items: {seeds: -1}, add_crop: field}
+    knowledge: [wrong_season_dies]
+
+  - id: buy_seeds
+    name: "Comprar sementes na Vesta"
+    category: economy
+    routine: buy_seeds
+    location: vesta_farm
+    time_window: [480, 1020]
+    daily_flag: seeds_bought
+    base_priority: 0.60
+    requires: {items_max: {seeds: 0}}
+    effects: {items: {seeds: 1}}
+    knowledge: [seeds_vesta]
+
+  - id: ship_goods
+    name: "Enviar produtos para venda"
+    category: economy
+    routine: ship_goods
+    location: farm
+    time_window: null
+    base_priority: 0.70
+    requires: {any_items: [milk, egg, crop, fish]}
+    effects: {consume_any: [milk, egg, crop, fish]}
+    knowledge: [ship_early_eggs_milk, no_shipping_bin]
+
+  - id: fish
+    name: "Pescar"
+    category: exploration
+    routine: fish
+    location: fishing_spot
+    time_window: [360, 1080]
+    daily_flag: fished
+    base_priority: 0.35
+    effects: {items: {fish: 1}}
+
+  - id: talk
+    name: "Conversar com {name}"
+    category: relationships
+    per_villager: true
+    routine: "talk_{id}"
+    location: "{id}_spot"
+    time_window: [540, 1080]
+    daily_flag: "talked_{id}"
+    base_priority: 0.50
+    effects: {talk: "{id}"}
+
+  - id: discover
+    name: "Descobrir o mundo (explorar por curiosidade e aprender controles)"
+    category: exploration
+    kind: discover
+    base_priority: 0.30
+    time_window: null
+
+  - id: explore
+    name: "Explorar rotas pouco visitadas"
+    category: exploration
+    kind: explore
+    base_priority: 0.30
+    time_window: [360, 1080]
+
+  - id: sleep
+    name: "Ir para cama e dormir"
+    category: rest
+    routine: go_to_bed
+    location: house
+    time_window: null
+    base_priority: 0.40
+    requires: {min_hour_or_chores_done: 20}
+    effects: {new_day: true}
+
+  - id: save_game
+    name: "Salvar no diário (somente com autorização)"
+    category: development
+    routine: save_diary
+    location: house
+    daily_flag: saved
+    base_priority: 0.20
+    saves_game: true
+    knowledge: [save_via_diary]

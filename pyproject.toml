@@ -1,0 +1,10 @@
+[project]
+name = "hmai"
+version = "0.1.0"
+description = "Agente autônomo local para Harvest Moon: A Wonderful Life (PS2) no PCSX2"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

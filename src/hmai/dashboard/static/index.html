@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HMAI Painel</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot" id="modeDot"></span><h1>HMAI</h1><span class="sub">Agente — A Wonderful Life (PS2)</span></div>
+  <div class="controls">
+    <button class="btn primary" data-action="start" title="F6">▶ Iniciar / Retomar <kbd>F6</kbd></button>
+    <button class="btn" data-action="pause" title="F7">⏸ Pausar <kbd>F7</kbd></button>
+    <button class="btn toggle" id="toggleManual">🎮 Manual ⇄ IA</button>
+    <button class="btn danger" data-action="stop" title="F8">⏹ Encerrar <kbd>F8</kbd></button>
+  </div>
+</header>
+
+<main>
+  <section class="col-left">
+    <div class="card screen">
+      <div class="card-title">Tela do jogo <span id="fps" class="muted"></span></div>
+      <img id="frame" alt="Aguardando captura do PCSX2…">
+      <div class="overlay" id="overlay"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Ensinar o agente</div>
+      <div class="row">
+        <input id="labelInput" placeholder="rótulo da cena (ex.: farm, barn, house)" list="sceneList">
+        <datalist id="sceneList"></datalist>
+        <button class="btn" id="labelScene">Rotular cena atual</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="labelDialog">É diálogo</button>
+        <button class="btn" id="labelNoDialog">Não é diálogo</button>
+        <button class="btn" id="reload">Recarregar rotinas/cenas</button>
+      </div>
+      <p class="hint">Rotule várias capturas de cada local (manhã/tarde/noite). Use os mesmos rótulos nas rotinas gravadas.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Corrigir calendário (quando o OCR não lê)</div>
+      <div class="row">
+        <input id="calYear" type="number" min="1" value="1" style="width:70px" title="Ano">
+        <select id="calSeason"><option value="spring">Primavera</option><option value="summer">Verão</option><option value="autumn">Outono</option><option value="winter">Inverno</option></select>
+        <input id="calDay" type="number" min="1" max="31" value="1" style="width:70px" title="Dia">
+        <input id="calMoney" type="number" min="0" placeholder="dinheiro (opcional)" style="width:150px">
+        <button class="btn" id="saveCal">Salvar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="col-right">
+    <div class="grid">
+      <div class="card stat"><div class="k">Estado</div><div class="v" id="mode">—</div><div class="s" id="pauseReason"></div></div>
+      <div class="card stat"><div class="k">Calendário</div><div class="v" id="calendar">—</div><div class="s" id="calConf"></div></div>
+      <div class="card stat"><div class="k">Horário</div><div class="v" id="clock">—</div><div class="s" id="clockConf"></div></div>
+      <div class="card stat"><div class="k">Dinheiro</div><div class="v" id="money">—</div><div class="s" id="moneyConf"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Objetivo atual</div>
+      <div class="goal" id="goal">—</div>
+      <div class="muted" id="goalReason"></div>
+      <div class="plan" id="plan"></div>
+      <div class="muted">Próxima atividade: <b id="next">—</b></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Percepção e confiança</div>
+      <div class="conf-row"><span>Cena: <b id="scene">—</b></span><div class="bar"><i id="sceneBar"></i></div><span id="sceneConf"></span></div>
+      <div class="conf-row"><span>Diálogo: <b id="dialog">—</b></span><div class="bar"><i id="dialogBar"></i></div><span id="dialogConf"></span></div>
+      <div class="muted" id="candidates"></div>
+      <div class="muted" id="components"></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab" data-tab="map">Mapa aprendido</button>
+      <button class="tab active" data-tab="ranking">Atividades</button>
+      <button class="tab" data-tab="decisions">Decisões</button>
+      <button class="tab" data-tab="memory">Memória</button>
+      <button class="tab" data-tab="messages">Eventos</button>
+      <button class="tab" data-tab="knowledge">Conhecimento</button>
+    </div>
+    <div class="card tabpane hidden" id="tab-map"></div>
+    <div class="card tabpane" id="tab-ranking"></div>
+    <div class="card tabpane hidden" id="tab-decisions"></div>
+    <div class="card tabpane hidden" id="tab-memory"></div>
+    <div class="card tabpane hidden" id="tab-messages"></div>
+    <div class="card tabpane hidden" id="tab-knowledge"></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,227 +1,244 @@
-<div align="center">
+<p align="center">
+  <img src="docs/images/banner.svg" alt="Lavrador" width="100%">
+</p>
 
-<img src="docs/images/banner.svg" alt="Lavrador: uma IA que aprende a cuidar da fazenda sozinha" width="100%">
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-3ddc97?style=flat-square" alt="Licença MIT"></a>
+  <img src="https://img.shields.io/badge/python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/plataforma-Windows%2010%20%7C%2011-0078D6?style=flat-square" alt="Windows 10 | 11">
+  <img src="https://img.shields.io/badge/emulador-PCSX2-0A4FA6?style=flat-square" alt="PCSX2">
+  <img src="https://img.shields.io/badge/LLM-Ollama%20(local)-111111?style=flat-square" alt="Ollama local">
+  <img src="https://img.shields.io/badge/status-experimental-f0ad4e?style=flat-square" alt="Status experimental">
+</p>
 
-### Uma IA local e gratuita que aprende a jogar *Harvest Moon: A Wonderful Life* (PS2) do zero, olhando só a tela.
+<p align="center">
+  <b>Agente autônomo que aprende a jogar <i>Harvest Moon: A Wonderful Life</i> (PS2) a partir da imagem da tela,<br>
+  sem ler a memória do emulador, sem rotas pré-programadas e sem serviços pagos.</b>
+</p>
 
-Sem ler a memória do emulador. Sem rotas prontas. Sem API paga.<br>
-Ela descobre os controles, mapeia o vale, lê as conversas e decide sozinha.
-
-<br>
-
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-visão-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-LLM_local-000000?style=for-the-badge&logo=ollama&logoColor=white)
-![PCSX2](https://img.shields.io/badge/PCSX2-PS2-0A4FA6?style=for-the-badge&logo=playstation&logoColor=white)
-![Custo](https://img.shields.io/badge/custo-R$_0-2EA043?style=for-the-badge)
-
-**[Ver em ação](#-em-ação)** · **[Como funciona](#-como-ele-pensa)** · **[Começar](#-começando)** · **[Status](#-status-honesto)** · **[Roteiro](#%EF%B8%8F-roteiro)**
-
-</div>
+<p align="center">
+  <a href="#visão-geral">Visão geral</a> ·
+  <a href="#funcionalidades">Funcionalidades</a> ·
+  <a href="#arquitetura">Arquitetura</a> ·
+  <a href="#instalação">Instalação</a> ·
+  <a href="#uso">Uso</a> ·
+  <a href="#status-do-projeto">Status</a> ·
+  <a href="#roteiro">Roteiro</a>
+</p>
 
 ---
 
-## 🎬 Em ação
+## Visão geral
 
-<div align="center">
-<img src="docs/images/print.png" alt="Painel do Lavrador ao lado da tela do jogo" width="95%">
-<br>
-<sub>O painel local em tempo real: a tela do jogo, o lugar reconhecido com a confiança, o objetivo atual e o porquê de cada atividade.</sub>
-</div>
+O **Lavrador** é um agente de IA que joga *Harvest Moon: A Wonderful Life Special Edition* no emulador PCSX2.
+Ele começa sem nenhum conhecimento prévio da interface e aprende por experimentação:
 
-## 💡 A ideia
+- testa os botões e **mede o efeito** de cada um na tela;
+- reconhece lugares pela aparência e **constrói um mapa** do mundo;
+- grava as sequências de comandos que levam de um lugar a outro como **rotas reproduzíveis**;
+- usa um **modelo de visão local** para ler perguntas e tomar decisões no jogo.
 
-A maioria dos bots de jogo segue um roteiro escrito à mão, ou lê a memória do jogo para saber onde está.
-O Lavrador começa **sem saber nada**, como uma pessoa jogando pela primeira vez:
+Tudo roda na máquina do usuário, com bibliotecas de código aberto.
 
-> *"Que botão faz o texto andar? Para onde essa direção me leva? Já estive neste lugar?
-> O que essa pessoa está me perguntando, e qual a melhor resposta?"*
+<p align="center">
+  <img src="docs/images/print.png" alt="Painel de monitoramento do Lavrador" width="92%">
+  <br>
+  <sub>Painel de monitoramento: quadro atual do jogo, lugar reconhecido com a confiança, objetivo corrente e a justificativa de cada atividade.</sub>
+</p>
 
-Ele responde essas perguntas **testando, medindo e lembrando**. Tudo roda na sua máquina.
+## Funcionalidades
 
-## ✨ O que ele sabe fazer
+| Módulo | Descrição |
+|---|---|
+| **Captura** | Lê a janela do PCSX2 a ~20 fps via Win32 `PrintWindow`, mesmo com a janela coberta, e recorta só a área do jogo. |
+| **Percepção** | Assinaturas visuais para reconhecer lugares, detector de diálogo calibrado em capturas reais e detecção de mudança entre quadros. |
+| **Aprendizado motor** | Descobre por experimento qual botão avança o diálogo e como cada direção afeta a câmera (correlação de fase). |
+| **Descoberta do mundo** | Separa os lugares pelas transições de tela, monta o grafo de conexões e explora com uma política de curiosidade (UCB). |
+| **Navegação** | Repete as rotas descobertas e verifica pontos de controle visuais durante o trajeto. O caminho é calculado com Dijkstra, levando em conta a porta de entrada. |
+| **Leitura de tela** | Um modelo de visão local (`qwen2.5vl:3b` via Ollama) lê as perguntas, as opções e a tela de nome nos momentos de decisão. |
+| **Planejamento** | Escolhe a atividade por utilidade (horário, estação, inventário, histórico de sucesso), com aprendizado bayesiano por faixa de horário. |
+| **Memória** | Guarda lugares, rotas, decisões, lições e desempenho em SQLite. |
+| **Painel** | Servidor HTTP local com o estado, o mapa aprendido, o ranking de atividades e o histórico de decisões. |
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### 👀 Enxerga
-Captura o PCSX2 a ~20 fps, mesmo com a janela atrás de outras, e recorta só a área do jogo.
-
-### 🎮 Aprende os controles
-Aperta botões e **mede** o que muda na tela: qual avança o diálogo, para onde cada direção leva.
-
-### 🗺️ Mapeia o mundo
-Reconhece lugares pela aparência e usa as transições de tela preta para saber quando mudou de área.
-
-</td>
-<td width="50%" valign="top">
-
-### 🧭 Descobre caminhos
-Explora por **curiosidade**. Quando uma sequência de comandos leva a outro lugar, ele grava como rota que pode repetir.
-
-### 🧠 Lê e decide
-Um modelo de visão local lê a tela nas decisões: **escolhe a melhor resposta** e **dá nome aos animais**.
-
-### 📈 Planeja o dia
-Pesa as atividades da fazenda por utilidade e **explica cada escolha** no painel.
-
-</td>
-</tr>
-</table>
-
-## 🔄 Como ele pensa
+## Arquitetura
 
 ```mermaid
 flowchart LR
-    A["🖥️ PCSX2"] -->|captura ~20 fps| B["👀 Percepção<br/>lugar · diálogo · mudança"]
-    B --> C["📋 Estado"]
-    C --> D{"🧠 Raciocínio"}
-    D -->|reflexo| E1["💬 avançar diálogo"]
-    D -->|pergunta ou nome| E2["🔎 LLM de visão<br/>lê e escolhe"]
-    D -->|tempo livre| E3["🧭 explorar ou<br/>fazer atividade"]
-    E1 & E2 & E3 -->|teclas| A
-    E3 --> F[("💾 Memória<br/>lugares · rotas · lições")]
-    F --> D
+    G[PCSX2] -->|quadros| P[Percepção]
+    P --> S[Estado do jogo]
+    S --> R{Raciocínio}
+    R -->|reflexo| X[Executor]
+    R -->|decisão com texto| V[Leitura de tela<br/>LLM de visão local]
+    R -->|deliberação| PL[Planejador]
+    PL --> E[Explorador]
+    PL --> N[Navegação]
+    V --> X
+    E --> X
+    N --> X
+    X -->|comandos| G
+    E --> M[(Memória SQLite)]
+    N --> M
+    M --> PL
 ```
 
-Cada ciclo: **observa → entende → decide → age → confere → aprende**. Se algo dá errado, ele anota a lição e
-tenta outra coisa na próxima vez.
+Ciclo de controle: **observar → interpretar → decidir → executar → verificar → aprender**.
+A visão roda em uma thread própria, então as decisões usam sempre o quadro mais recente, sem pausas para capturar.
 
-## 🛡️ Feito para não estragar seu save
+## Segurança
 
-| | |
+O agente foi projetado para não colocar o progresso do jogador em risco:
+
+- **Inicia pausado.** `F6` inicia ou retoma, `F7` pausa e solta todas as teclas imediatamente, `F8` encerra.
+- **Nunca salva sem autorização** (`safety.allow_save: false`). Em perguntas de salvamento, o código força a recusa, independentemente da sugestão do modelo.
+- **Backup automático** dos memory cards a cada inicialização.
+- **Saídas do modelo validadas:** o LLM só escolhe entre índices e botões de uma lista fechada.
+- **Sem dependência de rede** depois da instalação.
+
+## Requisitos
+
+| Item | Versão / observação |
 |---|---|
-| ⏸️ | Começa **pausado**. **F6** inicia · **F7** pausa e solta todas as teclas na hora · **F8** encerra |
-| 💾 | **Nunca salva o jogo** sem autorização. Se o jogo perguntar, o código escolhe "não", mesmo que o modelo sugira "sim" |
-| 🗂️ | Faz **backup automático dos memory cards** toda vez que inicia |
-| 🔒 | O modelo só escolhe entre opções e botões de uma **lista fechada**, validada no código |
-| 🌐 | **100% local.** Sem APIs pagas e sem internet obrigatória |
+| Windows | 10 ou 11 |
+| Python | 3.12 |
+| PCSX2 | Qt, com o jogo rodando em janela |
+| Jogo | *Harvest Moon: A Wonderful Life Special Edition* (PS2, NTSC-U), cópia própria |
+| Ollama *(opcional)* | Para leitura de tela. GPU recomendada (~1 s por leitura com `qwen2.5vl:3b`) |
 
-## 📊 Status honesto
-
-| Parte | Situação |
-|---|---|
-| Captura da janela do PCSX2 | ✅ Validada no jogo real |
-| Envio de comandos ao jogo | ✅ Validado: o ✕ enviado avançou o diálogo |
-| Detecção de diálogo (texto contornado + seta verde) | ✅ Calibrada com capturas reais |
-| Aprender controles, lugares e rotas sozinho | ✅ Visto no jogo real: descobriu 23 lugares e várias rotas |
-| Ler perguntas com o modelo de visão | ✅ Leu o texto real do jogo em ~1 s por leitura (GPU) |
-| Dar nome aos animais | 🧪 Testado só no simulador |
-| Jogar uma partida inteira sozinho | ⏳ Ainda não comprovado |
-
-## 🚀 Começando
-
-<details open>
-<summary><b>1. Instale</b></summary>
+## Instalação
 
 ```powershell
 git clone https://github.com/SW-Samuel/Lavrador.git
 cd Lavrador
 python -m pip install -r requirements.txt
 ```
-</details>
 
-<details>
-<summary><b>2. Modelo de visão (opcional, recomendado)</b></summary>
-
-Instale o [Ollama](https://ollama.com) e baixe o modelo (cerca de 3 GB, uma vez só):
+**Modelo de visão (opcional, recomendado):**
 
 ```powershell
 ollama pull qwen2.5vl:3b
 ```
 
-Sem ele, o Lavrador continua jogando, mas não lê as perguntas e escolhe a opção padrão.
-Se a leitura ficar lenta, rode `ollama ps`: o processador precisa aparecer como **GPU**.
-</details>
+Sem o modelo, o agente continua operando, mas não lê o texto das perguntas e usa a opção padrão.
 
-<details>
-<summary><b>3. Prepare o PCSX2</b></summary>
+**Configuração do PCSX2:**
 
-1. **Proteja seu save:** use um memory card separado para os testes.
-2. **Perfil de teclado:** o agente envia teclas, então o Pad1 precisa aceitar teclado:
+1. Use um memory card dedicado aos testes.
+2. Gere e instale o perfil de entrada por teclado (as ligações atuais do controle são preservadas):
    ```powershell
    python tools/make_input_profile.py --install
    ```
-   Depois selecione o perfil **HMAI-Keyboard** em *Configurações → Controles*. Seu controle continua funcionando.
-3. Rode o jogo em **janela**, não em tela cheia exclusiva.
-</details>
+   Em seguida, selecione o perfil **HMAI-Keyboard** em *Configurações → Controles*.
+3. Execute o jogo em modo janela.
 
-<details>
-<summary><b>4. Confira e jogue</b></summary>
+## Uso
 
 ```powershell
-python tools/diagnose.py --test-input cross   # confere janela, captura e se a tecla chega ao jogo
-python main.py                                # abre o painel em http://127.0.0.1:8765
+python tools/diagnose.py --test-input cross   # valida janela, captura e entrada
+python main.py                                # inicia o agente e o painel (http://127.0.0.1:8765)
 ```
 
-Clique na janela do jogo e aperte **F6**. Para só assistir às decisões sem enviar teclas: `python main.py --dry-run`.
-</details>
+Com o foco na janela do jogo, pressione `F6` para iniciar.
 
-## 🖥️ O painel
+| Opção | Descrição |
+|---|---|
+| `--dry-run` | Decide normalmente, mas não envia comandos ao jogo |
+| `--source PASTA` | Roda offline sobre uma pasta de imagens |
+| `--config ARQ` | Usa outro arquivo de configuração |
+| `--ollama` | Ativa o conselheiro de planejamento por LLM nesta execução |
+| `--no-dashboard` / `--no-browser` | Desativa o painel / não abre o navegador |
 
-Em `http://127.0.0.1:8765`:
+### Configuração
 
-- **Tela do jogo**, com o estado atual e a confiança da percepção
-- **Mapa aprendido**: os lugares descobertos, com miniaturas, e as rotas entre eles
-- **Atividades**: a utilidade de cada uma ou o motivo exato de estar bloqueada
-- **Decisões, Memória, Eventos e Conhecimento**, com fatos do jogo separados de hipóteses
+Os valores padrão ficam em `src/hmai/config.py` e podem ser sobrescritos em `config.yaml`:
 
-## 🗺️ Roteiro
+```yaml
+ollama:
+  vision_enabled: true          # leitura de tela por modelo de visão local
+  vision_model: "qwen2.5vl:3b"
+safety:
+  allow_save: false             # nunca salvar sem autorização explícita
+discovery:
+  enabled: true                 # aprendizado autônomo de lugares, controles e rotas
+```
 
-- [x] Capturar o jogo e enviar comandos
-- [x] Aprender controles sozinho
-- [x] Descobrir lugares e rotas sozinho
-- [x] Ler perguntas e escolher respostas com IA local
-- [ ] Confirmar a tela de nome dos animais no jogo real
-- [ ] Rotina diária completa: cuidar dos animais, regar e enviar produtos
-- [ ] Jogar uma estação inteira sem ajuda
-- [ ] Gravar um vídeo do agente jogando sozinho
+## Status do projeto
 
-<details>
-<summary><b>📁 Estrutura do projeto</b></summary>
+Projeto **experimental**. Estado de validação de cada parte:
+
+| Componente | Estado |
+|---|---|
+| Captura da janela do PCSX2 | Validado no jogo |
+| Envio de comandos | Validado no jogo |
+| Detecção de diálogo | Calibrado com capturas reais |
+| Descoberta autônoma de lugares e rotas | Observado no jogo (23 lugares descobertos); coberto por testes em simulador |
+| Leitura de perguntas por modelo de visão | Validado em capturas reais |
+| Entrada de nome de animais | Validado apenas em simulador |
+| Partida completa sem intervenção | Não comprovado |
+
+## Roteiro
+
+- [x] Captura e envio de comandos
+- [x] Aprendizado autônomo de controles
+- [x] Descoberta de lugares e rotas
+- [x] Leitura de tela com LLM local
+- [ ] Validar a entrada de nomes no jogo
+- [ ] Rotina diária completa: animais, plantações e envio de produtos
+- [ ] Uma estação inteira sem intervenção
+- [ ] Gravação de demonstração em vídeo
+
+## Estrutura
 
 ```
 main.py              ponto de entrada
-config.yaml          configuração (padrões em src/hmai/config.py)
+config.yaml          configuração do usuário
 src/hmai/
-  capture/           janela do PCSX2 e captura
-  controller/        botões, envio de teclas, hotkeys
+  capture/           localização da janela e captura
+  controller/        botões, envio de comandos, hotkeys
   perception/        cenas, diálogo, templates, OCR
   discovery/         lugares, aprendizado motor, explorador
-  intelligence/      raciocínio, escolhas, LLM de visão (Ollama)
+  intelligence/      raciocínio, escolhas, leitura de tela
   planning/          planejador por utilidade
   navigation/        rotinas e grafo de rotas
   learning/          avaliação de resultados
-  memory/            SQLite
+  memory/            persistência SQLite
   dashboard/         painel web local
-data/knowledge/      fatos do jogo, atividades e mapa do vale (com fontes)
-tools/               diagnóstico, perfil de teclado, backup, gravação
-tests/               testes automatizados, incluindo um jogo simulado
+data/knowledge/      fatos do jogo, atividades e mapa (com fontes)
+tools/               diagnóstico, perfil de entrada, backup
+tests/               testes automatizados e jogo simulado
 docs/                arquitetura, conhecimento do jogo, diário de desenvolvimento
 ```
 
-Mais detalhes em [ARCHITECTURE](docs/ARCHITECTURE.md), [GAME_KNOWLEDGE](docs/GAME_KNOWLEDGE.md) e [DEVLOG](docs/DEVLOG.md).
-</details>
+Documentação: [Arquitetura](docs/ARCHITECTURE.md) · [Conhecimento do jogo](docs/GAME_KNOWLEDGE.md) · [Diário de desenvolvimento](docs/DEVLOG.md)
 
-<details>
-<summary><b>🔧 Problemas comuns</b></summary>
+## Testes
 
-| Sintoma | O que fazer |
+```powershell
+python -m pytest
+```
+
+A suíte cobre percepção, controle, memória, planejamento, navegação, leitura de tela (com um modelo simulado) e um
+jogo simulado de ponta a ponta. Os testes nunca chamam o modelo real.
+
+## Solução de problemas
+
+| Sintoma | Ação |
 |---|---|
-| "PCSX2 não encontrado" | O jogo precisa estar aberto numa janela visível |
-| As teclas não chegam | Confira o perfil **HMAI-Keyboard** e deixe a janela do PCSX2 em primeiro plano |
-| Pausou com "PCSX2 sem foco" | Clique no jogo e aperte F6 |
-| Leitura de tela lenta (dezenas de segundos) | O Ollama caiu para a CPU: reinicie o Ollama e confira com `ollama ps` |
-</details>
+| PCSX2 não encontrado | O jogo precisa estar aberto em uma janela visível |
+| Comandos não chegam ao jogo | Verifique o perfil **HMAI-Keyboard** e o foco na janela do PCSX2 |
+| Pausa com "PCSX2 sem foco" | Clique na janela do jogo e pressione `F6` |
+| Leitura de tela lenta | O Ollama pode ter caído para a CPU; reinicie-o e confira com `ollama ps` |
 
----
+## Contribuindo
 
-<div align="center">
+Issues e pull requests são bem-vindos. Antes de enviar, rode a suíte de testes. Para mudanças maiores, abra uma
+issue primeiro para discutir a proposta.
 
-**Gostou da ideia? Deixe uma ⭐. Isso ajuda o projeto a chegar em mais gente.**
+## Licença
 
-<sub>Projeto pessoal e educacional, sem relação com os donos da série. *Harvest Moon* e *A Wonderful Life*
-são marcas de seus respectivos titulares. Use seu próprio jogo, de forma legal.</sub>
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE).
 
-</div>
+## Aviso legal
+
+Projeto independente, educacional e sem fins comerciais, sem afiliação com os detentores da série *Harvest Moon* /
+*Story of Seasons*. Todas as marcas pertencem aos seus respectivos titulares. Nenhum arquivo do jogo é distribuído;
+use uma cópia obtida legalmente.

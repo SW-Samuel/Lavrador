@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Lavrador: uma IA que aprende a cuidar da fazenda sozinha">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a4a"/>
+      <stop offset="0.55" stop-color="#e07a3f"/>
+      <stop offset="1" stop-color="#f7c873"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#ffd36b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5e8c3a"/>
+      <stop offset="1" stop-color="#3f6b2a"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a5a32"/>
+      <stop offset="1" stop-color="#4e3820"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-30%" width="120%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <style>
+      .sun { animation: rise 6s ease-out infinite alternate; transform-origin: 900px 200px; }
+      .glow { animation: pulse 3s ease-in-out infinite; transform-origin: 900px 170px; transform-box: view-box; }
+      .cloud { animation: drift 28s linear infinite; }
+      .cloud2 { animation: drift 40s linear infinite; animation-delay: -18s; }
+      .sprout { transform-box: fill-box; transform-origin: 50% 100%; animation: grow 4s ease-in-out infinite; }
+      .s2 { animation-delay: .5s; } .s3 { animation-delay: 1s; } .s4 { animation-delay: 1.5s; }
+      .s5 { animation-delay: 2s; } .s6 { animation-delay: 2.5s; }
+      .scan { animation: sweep 7s ease-in-out infinite; }
+      .blink { animation: blink 1.2s steps(2, start) infinite; }
+      .title { font: 800 92px 'Segoe UI', 'Trebuchet MS', Arial, sans-serif; letter-spacing: 2px; }
+      .tag { font: 600 26px 'Segoe UI', 'Trebuchet MS', Arial, sans-serif; }
+      .mono { font: 600 15px Consolas, 'Courier New', monospace; }
+      @keyframes rise { from { transform: translateY(40px); } to { transform: translateY(0); } }
+      @keyframes pulse { 0%,100% { opacity: .75; } 50% { opacity: 1; } }
+      @keyframes drift { from { transform: translateX(-300px); } to { transform: translateX(1300px); } }
+      @keyframes grow { 0% { transform: scaleY(.15); } 45%,80% { transform: scaleY(1); } 100% { transform: scaleY(.15); } }
+      @keyframes sweep { 0% { transform: translateX(0); } 50% { transform: translateX(330px); } 100% { transform: translateX(0); } }
+      @keyframes blink { to { visibility: hidden; } }
+    </style>
+  </defs>
+
+  <!-- céu -->
+  <rect width="1200" height="340" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".7">
+    <circle cx="120" cy="40" r="1.6"/><circle cx="260" cy="70" r="1.2"/><circle cx="420" cy="30" r="1.4"/>
+    <circle cx="640" cy="55" r="1.1"/><circle cx="1080" cy="45" r="1.5"/><circle cx="1150" cy="90" r="1"/>
+  </g>
+
+  <!-- sol nascendo -->
+  <g class="sun">
+    <circle class="glow" cx="900" cy="170" r="150" fill="url(#sunGlow)"/>
+    <circle cx="900" cy="170" r="52" fill="#ffe08a"/>
+  </g>
+
+  <!-- nuvens -->
+  <g class="cloud" fill="#fff" opacity=".55">
+    <ellipse cx="0" cy="80" rx="60" ry="16"/><ellipse cx="30" cy="70" rx="38" ry="18"/>
+  </g>
+  <g class="cloud2" fill="#fff" opacity=".4">
+    <ellipse cx="0" cy="120" rx="80" ry="14"/><ellipse cx="-30" cy="110" rx="40" ry="16"/>
+  </g>
+
+  <!-- colinas -->
+  <path d="M0 230 C 180 170, 360 200, 520 215 S 860 160, 1200 205 L1200 340 L0 340 Z" fill="url(#hillBack)"/>
+  <path d="M0 270 C 220 240, 420 262, 640 258 S 1000 236, 1200 262 L1200 340 L0 340 Z" fill="url(#hillFront)"/>
+
+  <!-- canteiros -->
+  <g stroke="#3a2915" stroke-width="3" opacity=".55">
+    <path d="M40 300 Q 400 285 760 300"/><path d="M60 322 Q 420 306 790 322"/>
+  </g>
+
+  <!-- brotos crescendo -->
+  <g fill="#7bd651" stroke="#3d8a26" stroke-width="1.5">
+    <g class="sprout s1"><path d="M110 298 v-26"/><path d="M110 278 q -14 -6 -18 -18 q 14 2 18 18z"/><path d="M110 284 q 12 -8 20 -16 q -6 14 -20 16z"/></g>
+    <g class="sprout s2"><path d="M220 296 v-26"/><path d="M220 276 q -14 -6 -18 -18 q 14 2 18 18z"/><path d="M220 282 q 12 -8 20 -16 q -6 14 -20 16z"/></g>
+    <g class="sprout s3"><path d="M330 294 v-26"/><path d="M330 274 q -14 -6 -18 -18 q 14 2 18 18z"/><path d="M330 280 q 12 -8 20 -16 q -6 14 -20 16z"/></g>
+    <g class="sprout s4"><path d="M440 294 v-26"/><path d="M440 274 q -14 -6 -18 -18 q 14 2 18 18z"/><path d="M440 280 q 12 -8 20 -16 q -6 14 -20 16z"/></g>
+    <g class="sprout s5"><path d="M550 295 v-26"/><path d="M550 275 q -14 -6 -18 -18 q 14 2 18 18z"/><path d="M550 281 q 12 -8 20 -16 q -6 14 -20 16z"/></g>
+    <g class="sprout s6"><path d="M660 297 v-26"/><path d="M660 277 q -14 -6 -18 -18 q 14 2 18 18z"/><path d="M660 283 q 12 -8 20 -16 q -6 14 -20 16z"/></g>
+  </g>
+
+  <!-- mira de visão computacional varrendo o campo -->
+  <g class="scan">
+    <g fill="none" stroke="#4dffb8" stroke-width="3">
+      <path d="M690 196 h-18 v18"/><path d="M790 196 h18 v18"/>
+      <path d="M690 290 h-18 v-18"/><path d="M790 290 h18 v-18"/>
+    </g>
+    <rect x="672" y="196" width="136" height="94" fill="#4dffb8" opacity=".08"/>
+    <rect x="672" y="168" width="176" height="24" rx="4" fill="#0d1f17" opacity=".85"/>
+    <text x="680" y="185" class="mono" fill="#4dffb8">lugar_008 · 100%<tspan class="blink">▌</tspan></text>
+  </g>
+
+  <!-- título -->
+  <g filter="url(#shadow)">
+    <text x="60" y="128" class="title" fill="#fffaf0">Lavrador</text>
+    <text x="64" y="172" class="tag" fill="#fff1d6">uma IA que aprende a cuidar da fazenda sozinha</text>
+  </g>
+</svg>

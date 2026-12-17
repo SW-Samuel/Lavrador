@@ -22,8 +22,7 @@
   <a href="#arquitetura">Arquitetura</a> ·
   <a href="#instalação">Instalação</a> ·
   <a href="#uso">Uso</a> ·
-  <a href="#status-do-projeto">Status</a> ·
-  <a href="#roteiro">Roteiro</a>
+  <a href="#status-do-projeto">Status</a>
 </p>
 
 ---
@@ -174,17 +173,6 @@ Projeto **experimental**. Estado de validação de cada parte:
 | Leitura de perguntas por modelo de visão | Validado em capturas reais |
 | Entrada de nome de animais | Validado apenas em simulador |
 | Partida completa sem intervenção | Não comprovado |
-
-## Roteiro
-
-- [x] Captura e envio de comandos
-- [x] Aprendizado autônomo de controles
-- [x] Descoberta de lugares e rotas
-- [x] Leitura de tela com LLM local
-- [ ] Validar a entrada de nomes no jogo
-- [ ] Rotina diária completa: animais, plantações e envio de produtos
-- [ ] Uma estação inteira sem intervenção
-- [ ] Gravação de demonstração em vídeo
 
 ## Estrutura
 
